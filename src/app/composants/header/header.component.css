@@ -1,0 +1,12 @@
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: #2c3e50; /* Couleur solide */
+    z-index: 1000; /* Au-dessus de tout */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Optionnel */
+}
+
+body {
+    padding-top: 60px; /* Hauteur de votre header */
+}
