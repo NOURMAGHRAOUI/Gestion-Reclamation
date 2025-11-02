@@ -1,6 +1,15 @@
+
+<app-header></app-header>
+
+
+
+
+
+
+
 <section class="reclamation-section" style="margin-top: 5%;">
   <div class="container">
-    <h2>Page d'accueil - Dépôt de Réclamation</h2>
+    <h2>{{title}}</h2>
 
     <form #addReclamation="ngForm" (ngSubmit)="addRec()">
       <div class="form-group">
@@ -57,7 +66,7 @@
         <label style="margin-left: 15px;"><input type="radio" name="clientSTB" [(ngModel)]="reclamation.clientSTB" value="non" /> Non</label>
       </div>
 
-      <button type="submit">Envoyer la réclamation</button>
+      <button type="submit">{{bouton}}</button>
     </form>
 
     <div *ngIf="confirmationMessage" class="confirmation-message">
@@ -65,3 +74,7 @@
     </div>
   </div>
 </section>
+
+
+
+<app-footer></app-footer>

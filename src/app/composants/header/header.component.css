@@ -10,3 +10,18 @@ header {
 body {
     padding-top: 60px; /* Hauteur de votre header */
 }
+
+
+.nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link i {
+  font-size: 18px;
+}
+
+.nav-link:hover {
+  color: #2980b9; /* Bleu STB */
+}

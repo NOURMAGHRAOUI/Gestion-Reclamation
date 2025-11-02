@@ -1,0 +1,21 @@
+
+<app-sidebar></app-sidebar>
+
+
+<div class="page" style="margin-top: 10%;">
+  <h1>👥 Gestion des utilisateurs</h1>
+  <table>
+    <tr>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Action</th>
+      
+    </tr>
+    <tr *ngFor="let u of users">
+      <td>{{u.nom}}</td>
+      <td>{{u.email}}</td>
+      <td><button class="btn btn-danger" (click)="supprimerUser(u)">delete</button></td>
+      
+    </tr>
+  </table>
+</div>

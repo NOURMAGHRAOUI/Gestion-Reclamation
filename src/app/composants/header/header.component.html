@@ -10,35 +10,39 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="/home" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
+          <li><a href="/" class="active">Accueil</a></li>
+          <li><a href="#about">À propos</a></li>
+          <!-- <li><a href="#services">Services</a></li> -->
           <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="/add-reclamation">add</a></li>
-          <li><a href="#team">Team</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
+          <!-- <li><a href="#team">Team</a></li> -->
+         
           <li><a href="#contact">Contact</a></li>
+          <li><a href="/add-reclamation">Ajouter</a></li>
+          <li><a href="/tableau-reclamation">Table Rec</a></li>
+
+          <!-- <li><a routerLink="/signup">Sign up</a></li> -->
+         <ul class="navbar-nav ms-auto d-flex flex-row">
+  <!-- Connexion -->
+  <li class="nav-item mx-2">
+    <a routerLink="/login" class="nav-link d-flex align-items-center">
+      <i class="bi bi-person-circle me-1"></i>
+      <span></span>
+    </a>
+  </li>
+
+  <!-- Déconnexion -->
+  <!-- <li class="nav-item mx-2">
+    <a routerLink="/deconnection" class="nav-link d-flex align-items-center text-danger">
+      <i class="bi bi-box-arrow-right me-1"></i>
+      <span>Déconnexion</span>
+    </a>
+  </li> -->
+</ul>
+
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      <a class="cta-btn" href="index.html#about">Get Started</a>
 
     </div>
   </header>

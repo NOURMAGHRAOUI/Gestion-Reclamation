@@ -1,0 +1,32 @@
+
+<app-header></app-header>
+<div class="container" style="margin-top: 10%;">
+  <div class="card" *ngIf="reclamation" style="width: 100%; padding: 20px;">
+    <h3 class="card-title">Détails de la Réclamation</h3>
+    <div class="card-body">
+      <p><strong>ID :</strong> {{ reclamation.id }}</p>
+      <p><strong>Nom :</strong> {{ reclamation.nom }}</p>
+      <p><strong>Email :</strong> {{ reclamation.email }}</p>
+      <p><strong>Sujet :</strong> {{ reclamation.sujet }}</p>
+      <p><strong>Description :</strong> {{ reclamation.message }}</p>
+      <p><strong>Client STB :</strong> {{ reclamation.clientSTB }}</p>
+    </div>
+    <button class="btn btn-primary mt-3" (click)="retour()">⬅ Retour</button>
+  </div>
+</div>
+
+<!-- 
+
+<div class="card-info" style="margin-top: 10%;">
+  <h2>Détails de la Réclamation</h2>
+  <div class="info">
+    <p><strong>Nom :</strong> Maghraoui Eya</p>
+    <p><strong>Email :</strong> maghraouieya03@gmail.com</p>
+    <p><strong>Sujet :</strong> Problème de connexion</p>
+    <p><strong>Description :</strong> Je n’arrive pas à me connecter à mon espace client STB.</p>
+    <p><strong>Client STB :</strong> Oui</p>
+  </div>
+</div> -->
+
+
+<app-footer></app-footer>

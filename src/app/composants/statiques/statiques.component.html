@@ -1,0 +1,159 @@
+<app-sidebar></app-sidebar>
+
+
+
+<section class="stats-page" style="margin-left: 15%;">
+  <div class="stats-header">
+    <h2>Statistiques des Réclamations</h2>
+
+    <div class="stats-controls">
+      <div class="control">
+        <label>Période</label>
+        <select>
+          <option>Cette semaine</option>
+          <option>Ce mois</option>
+          <option>Cette année</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>Statut</label>
+        <select>
+          <option>Tous</option>
+          <option>En attente</option>
+          <option>En cours</option>
+          <option>Résolu</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cartes KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">Total réclamations</div>
+      <div class="kpi-value">128</div>
+      <div class="kpi-trend up">+12% vs. mois dernier</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">En attente</div>
+      <div class="kpi-value">42</div>
+      <div class="kpi-trend neutral">= stable</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">En cours</div>
+      <div class="kpi-value">53</div>
+      <div class="kpi-trend down">-5% vs. semaine dernière</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Résolues</div>
+      <div class="kpi-value">33</div>
+      <div class="kpi-trend up">+9 nouvelles</div>
+    </div>
+  </div>
+
+  <!-- Deux colonnes : graphique factice + répartition -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header">
+        <h3>Évolution (factice)</h3>
+      </div>
+      <!-- Zone “graphique” purement décorative -->
+      <div class="fake-chart">
+        <div class="fake-line line-1"></div>
+        <div class="fake-line line-2"></div>
+        <div class="fake-line line-3"></div>
+        <div class="x-axis">
+          <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h3>Répartition par statut</h3>
+      </div>
+      <div class="progress-list">
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>En attente</span><span>33%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="fill waiting" style="width:33%"></div>
+          </div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>En cours</span><span>41%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="fill ongoing" style="width:41%"></div>
+          </div>
+        </div>
+
+        <div class="progress-item">
+          <div class="progress-label">
+            <span>Résolu</span><span>26%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="fill solved" style="width:26%"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legend">
+        <li><span class="dot waiting"></span> En attente</li>
+        <li><span class="dot ongoing"></span> En cours</li>
+        <li><span class="dot solved"></span> Résolu</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Tableau récapitulatif -->
+  <div class="panel">
+    <div class="panel-header">
+      <h3>Top catégories (factice)</h3>
+      <div class="panel-actions">
+        <input type="text" placeholder="Rechercher…" />
+      </div>
+    </div>
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Catégorie</th>
+            <th>Nombre</th>
+            <th>Temps moyen de résolution</th>
+            <th>Tendance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cartes & Paiements</td>
+            <td>45</td>
+            <td>2j 4h</td>
+            <td><span class="badge up">↑</span></td>
+          </tr>
+          <tr>
+            <td>Comptes & Accès</td>
+            <td>36</td>
+            <td>1j 7h</td>
+            <td><span class="badge neutral">•</span></td>
+          </tr>
+          <tr>
+            <td>Crédits</td>
+            <td>22</td>
+            <td>3j 1h</td>
+            <td><span class="badge down">↓</span></td>
+          </tr>
+          <tr>
+            <td>Application Mobile</td>
+            <td>25</td>
+            <td>18h</td>
+            <td><span class="badge up">↑</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

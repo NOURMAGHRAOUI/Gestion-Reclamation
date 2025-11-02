@@ -1,0 +1,38 @@
+
+
+
+
+
+
+<div class="container mt-5 d-flex justify-content-center" >
+  <div class="card p-4 shadow-lg" style="width: 450px; border-radius: 15px; margin-top: 8%;">
+    <h3 class="text-center mb-4">Créer un compte</h3>
+
+    <form [formGroup]="singupForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="nom" class="form-label">Nom complet</label>
+        <input type="text" id="nom" formControlName="nom" class="form-control" [ngClass]="{ 'is-invalid': submitted && singupForm.controls['nom'].errors }">
+        <div class="invalid-feedback" *ngIf="submitted && singupForm.controls['nom'].errors">Nom requis</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" formControlName="email" class="form-control" [ngClass]="{ 'is-invalid': submitted && singupForm.controls['email'].errors }">
+        <div class="invalid-feedback" *ngIf="submitted && singupForm.controls['email'].errors">Email invalide</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" id="password" formControlName="password" class="form-control" [ngClass]="{ 'is-invalid': submitted && singupForm.controls['password'].errors }">
+        <div class="invalid-feedback" *ngIf="submitted && singupForm.controls['password'].errors">Mot de passe requis</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">S'inscrire</button>
+    </form>
+  </div>
+</div>
+
+
+
+
+

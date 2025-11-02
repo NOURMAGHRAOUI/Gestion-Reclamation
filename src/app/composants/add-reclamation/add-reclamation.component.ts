@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from 'src/app/auth.service';
 
 
 @Component({
@@ -15,29 +16,90 @@ export class AddReclamationComponent {
     message: '',
     clientSTB: ''
   };
-  constructor(private router:Router) { }
+id:any;
+title:string="Page d'accueil - Dépôt de Réclamation"
+bouton="Envoyer la réclamation"
 
+
+  constructor(private router:Router,private actRoute:ActivatedRoute , private authService:AuthService) { }
+ngOnInit(){
+
+
+
+  this.id=this.actRoute.snapshot.paramMap.get('id')
+
+  console.log('id=',this.id);
+
+  if (this.id !== null) {
+    this.title="Page d'accueil - Modifier de Réclamation"
+    this.bouton="Modifier la réclamation"
+
+  this.getRecById()
+
+  }
+
+
+}
   confirmationMessage: string = '';
 
-  addRec() {
-    console.log("adddddddddd reclamation");
-    console.log(this.reclamation);
-    
-    const oldReclamations = JSON.parse(localStorage.getItem('reclamation') || '[]');
-    oldReclamations.push(this.reclamation);
-    localStorage.setItem('reclamation', JSON.stringify(oldReclamations));
+  
+ addRec() {
+  console.log("Ajout ou modification de réclamation...");
+  let oldReclamations = JSON.parse(localStorage.getItem('reclamation') || '[]');
 
-    this.confirmationMessage = 'Votre réclamation a été envoyée avec succès ✅';
+  if (this.id === null) {
+    // ✅ Mode AJOUT
+    let lastId = oldReclamations.length > 0
+      ? Math.max(...oldReclamations.map((r: any) => r.id)) + 1
+      : 1;
 
-    // Vider le formulaire
-    this.reclamation = {
-      nom: '',
-      email: '',
-      sujet: '',
-      message: '',
-      clientSTB: ''
+    const newReclamation = {
+      id: lastId,
+      ...this.reclamation
     };
-    // this.router.navigate(['/tableau-reclamation'])
-    alert('Votre réclamation a été envoyée avec succès')
+
+    oldReclamations.push(newReclamation);
+    this.confirmationMessage = 'Votre réclamation a été envoyée avec succès ✅';
+  } else {
+    // ✅ Mode MODIFICATION
+    for (let i = 0; i < oldReclamations.length; i++) {
+      if (oldReclamations[i].id === Number(this.id)) {
+        oldReclamations[i] = { id: Number(this.id), ...this.reclamation };
+        break;
+      }
+    }
+    this.confirmationMessage = 'Votre réclamation a été modifiée avec succès ✏️';
   }
+
+  localStorage.setItem('reclamation', JSON.stringify(oldReclamations));
+
+  // Réinitialiser le formulaire
+  this.reclamation = {
+    nom: '',
+    email: '',
+    sujet: '',
+    message: '',
+    clientSTB: ''
+  };
+
+  alert(this.confirmationMessage);
+  this.router.navigate(['/tableau-reclamation']);
+}
+
+
+getRecById() {
+  
+let rec = JSON.parse(localStorage.getItem("reclamation") || '[]');
+
+  for (let i = 0; i < rec.length; i++) {
+    if (rec[i].id === Number(this.id)) {
+      console.log('Réclamation trouvée avec ID =', rec[i].id);
+      this.reclamation = { ...rec[i] }; // Copier les données dans le formulaire
+      break; // On peut sortir de la boucle après avoir trouvé
+    }
+  }
+
+
+}
+
 }

@@ -17,6 +17,17 @@ import { AddReclamationComponent } from './composants/add-reclamation/add-reclam
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FooterComponent } from './composants/footer/footer.component';
 import { TableauReclamationComponent } from './composants/tableau-reclamation/tableau-reclamation.component';
+import { RecInfoComponent } from './composants/rec-info/rec-info.component';
+import { SingupComponent } from './composants/singup/singup.component';
+import { LoginComponent } from './composants/login/login.component';
+import { BackofficeComponent } from './composants/backoffice/backoffice.component';
+import { SidebarComponent } from './composants/sidebar/sidebar.component';
+
+import { UersComponent } from './composants/uers/uers.component';
+import { StatiquesComponent } from './composants/statiques/statiques.component';
+import { DescComponent } from './composants/desc/desc.component';
+import { DeconnectionComponent } from './composants/deconnection/deconnection.component';
+import { TabAdminComponent } from './composants/tab-admin/tab-admin.component';
 
 
 @NgModule({
@@ -31,7 +42,19 @@ import { TableauReclamationComponent } from './composants/tableau-reclamation/ta
       ServicesComponent,
       AddReclamationComponent,
       FooterComponent,
-      TableauReclamationComponent
+      TableauReclamationComponent,
+      RecInfoComponent,
+      SingupComponent,
+      LoginComponent,
+      BackofficeComponent,
+      SidebarComponent,
+     
+      UersComponent,
+            StatiquesComponent,
+            DescComponent,
+            DeconnectionComponent,
+            TabAdminComponent,
+    
     
   ],
   imports: [
@@ -39,7 +62,11 @@ import { TableauReclamationComponent } from './composants/tableau-reclamation/ta
     AppRoutingModule,
     RouterModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule,
+    // NgChartsModule ,
+     
+      
   ],
   providers: [],
   bootstrap: [AppComponent]
